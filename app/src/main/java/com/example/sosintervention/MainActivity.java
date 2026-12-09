@@ -1,6 +1,7 @@
 package com.example.sosintervention;
 
 import android.os.Bundle;
+import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -12,8 +13,11 @@ import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
 
-    //list des experts
+    //  el liste el kemla mta3 les experts
     private ArrayList<Expert> listeComplete = new ArrayList<>();
+
+    //  el adapter (nsan3ouh marra we7da ken)
+    private ExpertAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,11 +30,18 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-
+        //  nchargiw les donnees
         chargerExperts();
+
+        //  nrabtou el ListView
+        ListView listExperts = findViewById(R.id.listExperts);
+
+        //  nsan3ou l'adapter b COPIE mta3 el liste (bech clear() ma yfasakhch listeComplete)
+        adapter = new ExpertAdapter(this, new ArrayList<>(listeComplete));
+        listExperts.setAdapter(adapter);
     }
 
-
+    //  nzidou 12 expert fel memoire ki tet7al l'application
     private void chargerExperts() {
         listeComplete.add(new Expert("Mohamed Trabelsi", "Plombier", 40, "20111222", "m.trabelsi@mail.tn", 36.8065, 10.1815, true, R.drawable.ic_plombier));
         listeComplete.add(new Expert("Sami Ben Ali", "Plombier", 65, "22333444", "s.benali@mail.tn", 36.8380, 10.2330, false, R.drawable.ic_plombier));
