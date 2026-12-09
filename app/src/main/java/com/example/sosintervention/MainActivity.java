@@ -1,5 +1,6 @@
 package com.example.sosintervention;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.CheckBox;
 import android.widget.ListView;
@@ -43,7 +44,32 @@ public class MainActivity extends AppCompatActivity {
         listExperts.setAdapter(adapter);
 
         //  ki el user ycochi walla ydecochi, nfiltriw b nafs l'adapter
-        chkDisponibles.setOnCheckedChangeListener((buttonView, isChecked) -> filtrer(isChecked));
+        chkDisponibles.setOnCheckedChangeListener((buttonView, isChecked) -> filtrer(isChecked));        // 9. ki nenzlou 3la expert, n7ellou DetailActivity b Intent explicite
+        listExperts.setOnItemClickListener((parent, view, position, id) -> {
+            //  njibou l'expert men l'adapter (el liste elli mwarya taw)
+            Expert expert = adapter.getItem(position);
+
+            // nsan3ou Intent explicite
+            Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+
+            //  n3addiw les infos lkol b cles fihom BZ_
+            intent.putExtra("BZ_EXPERT_NOM", expert.getNom());
+            intent.putExtra("BZ_EXPERT_SPECIALITE", expert.getSpecialite());
+            intent.putExtra("BZ_EXPERT_TARIF", expert.getTarifHoraire());
+            intent.putExtra("BZ_EXPERT_TEL", expert.getTelephone());
+            intent.putExtra("BZ_EXPERT_EMAIL", expert.getEmail());
+            intent.putExtra("BZ_EXPERT_LAT", expert.getLatitude());
+            intent.putExtra("BZ_EXPERT_LNG", expert.getLongitude());
+            intent.putExtra("BZ_EXPERT_DISPO", expert.isEstDisponible());
+            intent.putExtra("BZ_EXPERT_ICONE", expert.getIconeResId());
+
+            //  el position fel liste w 9addech men expert mwarya
+            intent.putExtra("BZ_EXPERT_POSITION", position);
+            intent.putExtra("BZ_EXPERT_TOTAL", adapter.getCount());
+
+            //  n7ellou el ecran el theni
+            startActivity(intent);
+        });
     }
 
     //  el filtre : nfar8ou l'adapter w n3abbiwh men jdid (bla new ExpertAdapter)
