@@ -1,6 +1,7 @@
 package com.example.sosintervention;
 
 import android.os.Bundle;
+import android.widget.CheckBox;
 import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -33,12 +34,32 @@ public class MainActivity extends AppCompatActivity {
         //  nchargiw les donnees
         chargerExperts();
 
-        //  nrabtou el ListView
+        //  nrabtou el ListView w el CheckBox
         ListView listExperts = findViewById(R.id.listExperts);
+        CheckBox chkDisponibles = findViewById(R.id.chkDisponibles);
 
         //  nsan3ou l'adapter b COPIE mta3 el liste (bech clear() ma yfasakhch listeComplete)
         adapter = new ExpertAdapter(this, new ArrayList<>(listeComplete));
         listExperts.setAdapter(adapter);
+
+        //  ki el user ycochi walla ydecochi, nfiltriw b nafs l'adapter
+        chkDisponibles.setOnCheckedChangeListener((buttonView, isChecked) -> filtrer(isChecked));
+    }
+
+    //  el filtre : nfar8ou l'adapter w n3abbiwh men jdid (bla new ExpertAdapter)
+    private void filtrer(boolean seulementDisponibles) {
+        //  nfar8ou el liste elli fel adapter
+        adapter.clear();
+
+        //  nzidou les experts elli lazem yetwarrew
+        for (Expert expert : listeComplete) {
+            if (!seulementDisponibles || expert.isEstDisponible()) {
+                adapter.add(expert);
+            }
+        }
+
+
+        adapter.notifyDataSetChanged();
     }
 
     //  nzidou 12 expert fel memoire ki tet7al l'application
